@@ -1,6 +1,6 @@
 # GBU / GVC Lab Beamer Theme
 
-大湾区大学（GBU）与生成式视觉计算实验室（GVC Lab）的 **16:9 Beamer 主题**，默认支持中英混排。提供联名版和纯校徽版，采用量子蓝首尾页、无阴影的平面卡片，以及内容页右上角的简洁角标。
+大湾区大学（GBU）与生成式视觉计算实验室（GVC Lab）的 **16:9 Beamer 主题**，默认支持中英混排。提供联名版和纯校徽版，采用量子蓝首尾页、无阴影的平面卡片，以及内容页右上角的简洁角标。顶部导航无底色，章节标题居中并以 `·` 分隔；点击可跳转，仅高亮当前章节。
 
 A widescreen Beamer theme for Great Bay University and GVC Lab, with bilingual typesetting and two ready-to-use examples.
 
@@ -33,6 +33,7 @@ A widescreen Beamer theme for Great Bay University and GVC Lab, with bilingual t
 | --- | --- | --- |
 | `lab=gvc` / `lab=gbu` | `gvc` | 联名或纯校徽 |
 | `lang=zh` / `lang=en` | `zh` | 图表及致谢文案语言 |
+| `navbar=true` / `false` | `true` | 显示顶部章节导航 |
 | `titlepage=blue` / `titlepage=white` | `blue` | 蓝底或白底封面 |
 | `accent=orange` / `accent=amber` | `orange` | 强调色 |
 | `cornerlogo=true` / `all` / `false` | `true` | 默认只在内容页和致谢页显示角标；也可全开或关闭 |

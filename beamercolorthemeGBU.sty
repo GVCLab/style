@@ -22,8 +22,11 @@
 \fi
 \setbeamercolor{normal text}{fg=black,bg=white}
 \setbeamercolor{background canvas}{bg=white}
-\@for\gbu@role:=structure,local structure,title,frametitle,framesubtitle,headline,footline,itemize item,itemize subitem,itemize subsubitem,enumerate item,enumerate subitem,enumerate subsubitem,caption name,footnote mark,bibliography item\do{\setbeamercolor{\gbu@role}{fg=gbu@ink}}
+\@for\gbu@role:=structure,local structure,title,frametitle,framesubtitle,footline,itemize item,itemize subitem,itemize subsubitem,enumerate item,enumerate subitem,enumerate subsubitem,caption name,footnote mark,bibliography item\do{\setbeamercolor{\gbu@role}{fg=gbu@ink}}
 \@for\gbu@role:=subtitle,author,institute,date,caption,footnote,bibliography entry author,bibliography entry title,bibliography entry location,bibliography entry note\do{\setbeamercolor{\gbu@role}{fg=black}}
+\setbeamercolor{headline}{fg=gbu@ink}
+\setbeamercolor{section in head/foot}{fg=gbu@ink}
+\setbeamercolor{section in head/foot shaded}{fg=black!40!white}
 \setbeamercolor{alerted text}{fg=gbu@alerttext}
 \setbeamercolor{block title}{fg=gbu@ink,bg=gbu@ink}
 \setbeamercolor{block body}{fg=black,bg=gbuBlue!6!white}

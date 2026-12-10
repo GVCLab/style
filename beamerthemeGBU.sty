@@ -1,6 +1,6 @@
 \ProvidesPackage{beamerthemeGBU}[2026/12/10 GBU and GVC Lab theme]
 \def\gbu@lab{gvc}\def\gbu@lang{zh}\def\gbu@accent{orange}
-\def\gbu@total{true}\def\gbu@section{false}
+\def\gbu@navbar{true}\def\gbu@total{true}\def\gbu@section{false}
 \def\gbu@coverstyle{blue}\def\gbu@whitecover{white}
 \def\gbu@cornerlogo{true}\def\gbu@all{all}\def\gbu@false{false}
 \newif\ifgbu@dark
@@ -8,6 +8,7 @@
 \DeclareOptionBeamer{lab}{\def\gbu@lab{#1}}
 \DeclareOptionBeamer{lang}{\def\gbu@lang{#1}}
 \DeclareOptionBeamer{accent}{\def\gbu@accent{#1}}
+\DeclareOptionBeamer{navbar}{\def\gbu@navbar{#1}}
 \DeclareOptionBeamer{totalframes}{\def\gbu@total{#1}}
 \DeclareOptionBeamer{sectionpage}{\def\gbu@section{#1}}
 \DeclareOptionBeamer{titlepage}{\def\gbu@coverstyle{#1}}
@@ -38,7 +39,10 @@
   \setbeamercolor{background canvas}{bg=gbuBlue}%
   \setbeamercolor{normal text}{fg=white,bg=gbuBlue}%
   \@for\gbu@role:=structure,local structure,frametitle,framesubtitle,caption,footnote,bibliography entry author,bibliography entry title,bibliography entry location,bibliography entry note\do{\setbeamercolor{\gbu@role}{fg=white}}%
-  \@for\gbu@role:=headline,footline\do{\setbeamercolor{\gbu@role}{fg=gbuSilver}}%
+  \setbeamercolor{footline}{fg=gbuSilver}%
+  \setbeamercolor{headline}{fg=white}%
+  \setbeamercolor{section in head/foot}{fg=white}%
+  \setbeamercolor{section in head/foot shaded}{fg=gbuSilver!55!gbuBlue}%
   \@for\gbu@role:=alerted text,caption name,footnote mark,bibliography item\do{\setbeamercolor{\gbu@role}{fg=gbu@darkalert}}%
   \@for\gbu@role:=itemize item,itemize subitem,itemize subsubitem,enumerate item,enumerate subitem,enumerate subsubitem\do{\setbeamercolor{\gbu@role}{fg=white}}%
   \setbeamercolor{block title}{fg=white,bg=gbuSilver}%

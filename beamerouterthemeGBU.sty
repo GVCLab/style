@@ -6,7 +6,7 @@
   \ifx\gbu@cornerlogo\gbu@false\else
     \begin{tikzpicture}[remember picture,overlay]
       \node[anchor=north east,inner sep=0pt]
-        at ([xshift=-7mm,yshift=-5.8mm]current page.north east)
+        at ([xshift=-7mm,yshift=\gbu@cornery]current page.north east)
         {\includegraphics[height=\gbu@cornerlogoheight]{\gbu@cornerlogofile}};
     \end{tikzpicture}%
   \fi
@@ -16,16 +16,53 @@
     \ifbeamer@plainframe\gbu@drawcornerlogo\fi
   \fi
 }
-\defbeamertemplate*{headline}{GBU}{%
-  \begin{beamercolorbox}[wd=\paperwidth,ht=2.9mm,dp=1.1mm,center]{headline}%
-    \gbu@drawcornerlogo%
-    \usebeamerfont{headline}\insertsectionhead
-    \ifx\insertsubsectionhead\@empty\else\hspace{1.8em}\insertsubsectionhead\fi
+\newif\ifgbu@navfirst
+\newcommand\gbu@sectionbar{%
+  \begingroup
+  \gbu@navfirsttrue
+  \def\slideentry##1##2##3##4##5##6{}%
+  \def\sectionentry##1##2##3##4##5{%
+    \ifnum##5=\c@part\relax
+      \ifgbu@navfirst\gbu@navfirstfalse\else
+        \hspace{0.7em}{\usebeamercolor[fg]{section in head/foot shaded}\textperiodcentered}\hspace{0.7em}%
+      \fi
+      \ifnum\c@section=##1\relax
+        \hyperlink{Navigation##3}{{\bfseries\usebeamercolor[fg]{section in head/foot}##2}}%
+      \else
+        \hyperlink{Navigation##3}{{\mdseries\usebeamercolor[fg]{section in head/foot shaded}##2}}%
+      \fi
+    \fi
+  }%
+  \dohead
+  \endgroup
+}
+\newcommand\gbu@shownavbar{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.4mm,dp=1.2mm,center]{headline}%
+    \usebeamerfont{headline}\gbu@sectionbar
   \end{beamercolorbox}%
+}
+\newcommand\gbu@hiddennavbar{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.9mm,dp=1.1mm]{normal text}\end{beamercolorbox}%
+}
+\ifx\gbu@navbar\gbu@true
+  \def\gbu@cornery{-6.0mm}
+  \let\gbu@navlayout\gbu@shownavbar
+\else
+  \def\gbu@cornery{-5.8mm}
+  \let\gbu@navlayout\gbu@hiddennavbar
+\fi
+\ifx\gbu@cornerlogo\gbu@false
+  \def\gbu@frametitlewd{\textwidth}
+\else
+  \def\gbu@frametitlewd{\dimexpr\textwidth-\gbu@cornerclearance\relax}
+\fi
+\defbeamertemplate*{headline}{GBU}{%
+  \gbu@navlayout
+  \nointerlineskip\hbox to 0pt{\gbu@drawcornerlogo\hss}%
 }
 \defbeamertemplate*{frametitle}{GBU}{%
   \vspace{1.5mm}%
-  \begin{beamercolorbox}[wd=\dimexpr\textwidth\ifx\gbu@cornerlogo\gbu@false\else-\gbu@cornerclearance\fi\relax,left]{frametitle}%
+  \begin{beamercolorbox}[wd=\gbu@frametitlewd,left]{frametitle}%
     {\usebeamerfont{frametitle}\strut\insertframetitle\par}%
     \ifx\insertframesubtitle\@empty\else
       \vspace{1mm}{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\strut\insertframesubtitle\par}%
