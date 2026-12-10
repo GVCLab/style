@@ -19,8 +19,11 @@
       \setCJKsansfont{#1}[Scale=.95,#2]%
       \setCJKmonofont{#1}[Scale=.95,#2]}
     \IfFontExistsTF{Noto Sans CJK SC}{\gbu@cjkfonts{Noto Sans CJK SC}{}}{%
-      \IfFontExistsTF{Hiragino Sans GB W6}{%
-        \gbu@cjkfonts{Hiragino Sans GB}{BoldFont={Hiragino Sans GB W6},AutoFakeSlant=.18}%
+      \IfFileExists{/System/Library/Fonts/STHeiti Light.ttc}{%
+        % Use the Simplified Chinese TrueType face for Unicode-mapped PDF fonts.
+        \gbu@cjkfonts{STHeiti Light.ttc}{Path=/System/Library/Fonts/,%
+          UprightFeatures={FontIndex=1},BoldFont={STHeiti Medium.ttc},%
+          BoldFeatures={FontIndex=1},AutoFakeSlant=.18}%
       }{\gbu@cjkfonts{FandolHei-Regular.otf}{BoldFont=FandolHei-Bold.otf,AutoFakeSlant=.18}}}
   \else
     \ifLuaTeX

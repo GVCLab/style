@@ -23,6 +23,8 @@ A widescreen Beamer theme for Great Bay University and GVC Lab, with bilingual t
 - **Overleaf**：下载整个仓库的 ZIP 并上传，选择 **XeLaTeX**，主文件设为 `main.tex`（联名）或 `main-gbu.tex`（纯校徽）。
 - **本地 / Local**：安装 TeX Live（含 XeLaTeX 与 BibTeX），运行 `make` 编译两个版本，或用 `make gvc` / `make gbu` 单独编译。
 
+中文字体按顺序选用 Noto Sans CJK SC、macOS 自带的 STHeiti（黑体-简），或 TeX Live 自带的 Fandol 黑体。macOS 回退字体采用 TrueType，生成的 PDF 会嵌入 Unicode 映射，改善预览和复制的兼容性。
+
 ## 主题选项 / Options
 
 在 `\usetheme[...]{GBU}` 中设置选项：
