@@ -1,0 +1,101 @@
+% !TeX program = xelatex
+\documentclass[aspectratio=169]{beamer}
+\usetheme{GBU}
+\usepackage{booktabs}
+\usepackage[backend=bibtex,style=numeric]{biblatex}
+\addbibresource{references.bib}
+
+\title[生成式视频研究]{生成式视觉计算：从图像到视频}
+\subtitle{Generative Visual Computing: From Images to Video}
+\author[报告人]{\texorpdfstring{报告人\\[-1pt]\texttt{your.name@gbu.edu.cn}}{报告人}}
+\institute{大湾区大学 · 生成式视觉计算实验室（GVC Lab）}
+\date{2026 年 12 月 10 日}
+\hypersetup{pdfauthor={报告人}}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+
+\section{研究背景}
+\subsection{问题定义}
+\begin{frame}{从单帧到连续视频}{任务与研究目标}
+  \structure{任务：}以参考图像为条件，生成具有\alert{时间一致性}的视频。
+  \begin{itemize}
+    \item 保持角色外观与场景结构
+    \item 控制跨帧运动与细节
+    \begin{itemize}
+      \item 使用姿态或轨迹作为运动条件
+      \begin{itemize}\item 按片段生成，并对齐相邻片段\end{itemize}
+    \end{itemize}
+  \end{itemize}
+  \begin{enumerate}
+    \item 以扩散模型为基线 \cite{ho2020ddpm}
+    \begin{enumerate}\item 预测扰动并优化重建目标\end{enumerate}
+  \end{enumerate}
+  \[\mathcal{L}=\mathbb{E}\left[\|\epsilon-\epsilon_\theta(x_t,t)\|_2^2\right].\]
+\end{frame}
+
+\subsection{方法概览}
+\begin{frame}{方法与约束}
+  \begin{block}{研究问题}
+    如何在长序列中兼顾角色一致性、画面质量和推理延迟？
+  \end{block}
+  \begin{exampleblock}{示例：流式肖像动画}
+    以单张肖像和连续运动信号驱动视频生成，例如 PersonaLive。\footnote[frame]{实验室主页：\url{https://gvclab.github.io}}
+  \end{exampleblock}
+  \begin{alertblock}{评价时的注意事项}
+    帧率不能代替首帧延迟；两个指标应分别报告。
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{推理流程}
+  \begin{figure}
+    \centering
+    \begin{tikzpicture}[node distance=0,stage/.style={draw=gbuBlue,fill=gbuBlue!6!white,line width=.8pt,minimum width=24mm,minimum height=14mm,align=center,font=\small}]
+      \node[stage] (a) at (0,0) {条件输入\\Reference};
+      \node[stage] (b) at (3.0,0) {特征编码\\Encoder};
+      \node[stage] (c) at (6.0,0) {流式去噪\\Denoiser};
+      \node[stage] (d) at (9.0,0) {帧输出\\Video};
+      \draw[->,thick,gbuBlue] (a)--(b);
+      \draw[->,thick,gbuBlue] (b)--(c);
+      \draw[->,thick,gvcOrange] (c)--(d);
+    \end{tikzpicture}
+    \caption{流式视频生成的概念流程。\protect\footnotemark}
+  \end{figure}
+  \footnotetext{流程仅用于展示版式，不代表具体论文的完整架构。}
+\end{frame}
+
+\section{实验与讨论}
+\subsection{结果展示}
+\begin{frame}{结果对比}{排版示例，非实测结果}
+  \begin{table}
+    \centering
+    \begin{tabular}{lrrr}
+      \textbf{方法} & \textbf{首帧延迟（ms）} & \textbf{帧率（fps）} & \textbf{显存（GB）}\\
+      \midrule
+      离线基线 & 640 & 12 & 11.4\\
+      分段推理 & 310 & 20 & 8.3\\
+      流式推理 & \textbf{180} & \textbf{28} & \textbf{7.6}\\
+    \end{tabular}
+    \caption{虚构数据，仅用于演示表格版式。}
+  \end{table}
+\end{frame}
+
+\begin{darkframes}
+\begin{frame}{三个值得关注的问题}{Takeaways}
+  \begin{itemize}
+    \item \alert{看起来像谁？} 衡量长序列中的角色一致性。
+    \item \alert{什么时候能看到？} 分别报告首帧延迟与持续帧率。
+    \item \alert{在哪些条件下失效？} 展示快速运动与遮挡场景。
+  \end{itemize}
+\end{frame}
+\end{darkframes}
+
+\section{参考文献}
+\begin{frame}{参考文献}
+  \nocite{personalive}
+  \printbibliography[heading=none]
+\end{frame}
+
+\makethankyou[感谢聆听！欢迎交流与提问。]
+\makeoutro
+\end{document}

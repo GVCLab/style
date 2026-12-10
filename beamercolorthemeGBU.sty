@@ -1,0 +1,34 @@
+\ProvidesPackage{beamercolorthemeGBU}[2026/12/10 GBU palette]
+\definecolor{gbuBlue}{HTML}{0E00B2}
+\definecolor{gbu@ink}{HTML}{0D00B2}
+\definecolor{gbuOrange}{HTML}{FF4A05}
+\definecolor{gvcOrange}{HTML}{FE4A04}
+\definecolor{gbuSilver}{HTML}{D2D3CF}
+\definecolor{gbuPurple}{HTML}{8000C4}
+\definecolor{gbuOchre}{HTML}{A47820}
+\definecolor{gbuNavy}{HTML}{0D1142}
+\definecolor{gbuGray}{HTML}{828282}
+\colorlet{gbuLightBlue}{gbuBlue!9!white}
+\ifx\gbu@accent\gbu@amber
+  \definecolor{gbu@alert}{HTML}{F5A500}
+  \definecolor{gbu@alerttext}{HTML}{F08C00}
+  \definecolor{gbu@darkalert}{HTML}{FFC247}
+  \definecolor{gbu@lightalert}{HTML}{FEF6E6}
+\else
+  \colorlet{gbu@alert}{gbuOrange}
+  \definecolor{gbu@alerttext}{HTML}{DF3E00}
+  \definecolor{gbu@darkalert}{HTML}{FF8552}
+  \colorlet{gbu@lightalert}{gbuOrange!9!white}
+\fi
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\@for\gbu@role:=structure,local structure,title,frametitle,framesubtitle,headline,footline,itemize item,itemize subitem,itemize subsubitem,enumerate item,enumerate subitem,enumerate subsubitem,caption name,footnote mark,bibliography item\do{\setbeamercolor{\gbu@role}{fg=gbu@ink}}
+\@for\gbu@role:=subtitle,author,institute,date,caption,footnote,bibliography entry author,bibliography entry title,bibliography entry location,bibliography entry note\do{\setbeamercolor{\gbu@role}{fg=black}}
+\setbeamercolor{alerted text}{fg=gbu@alerttext}
+\setbeamercolor{block title}{fg=gbu@ink,bg=gbu@ink}
+\setbeamercolor{block body}{fg=black,bg=gbuBlue!6!white}
+\setbeamercolor{block title example}{fg=black!70!white,bg=gbuGray}
+\setbeamercolor{block body example}{fg=black,bg=black!4!white}
+\setbeamercolor{block title alerted}{fg=gbu@alerttext,bg=gbu@alert}
+\setbeamercolor{block body alerted}{fg=black,bg=gbu@alert!7!white}
+\endinput

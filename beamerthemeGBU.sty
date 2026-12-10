@@ -1,0 +1,50 @@
+\ProvidesPackage{beamerthemeGBU}[2026/12/10 GBU and GVC Lab theme]
+\def\gbu@lab{gvc}\def\gbu@lang{zh}\def\gbu@accent{orange}
+\def\gbu@total{true}\def\gbu@section{false}
+\def\gbu@coverstyle{blue}\def\gbu@whitecover{white}
+\def\gbu@cornerlogo{true}\def\gbu@all{all}\def\gbu@false{false}
+\newif\ifgbu@dark
+\def\gbu@logo{}\def\gbu@outrologo{}
+\DeclareOptionBeamer{lab}{\def\gbu@lab{#1}}
+\DeclareOptionBeamer{lang}{\def\gbu@lang{#1}}
+\DeclareOptionBeamer{accent}{\def\gbu@accent{#1}}
+\DeclareOptionBeamer{totalframes}{\def\gbu@total{#1}}
+\DeclareOptionBeamer{sectionpage}{\def\gbu@section{#1}}
+\DeclareOptionBeamer{titlepage}{\def\gbu@coverstyle{#1}}
+\DeclareOptionBeamer{cornerlogo}{\def\gbu@cornerlogo{#1}}
+\DeclareOptionBeamer{logo}{\def\gbu@logo{#1}}
+\DeclareOptionBeamer{outrologo}{\def\gbu@outrologo{#1}}
+\ProcessOptionsBeamer
+\def\gbu@true{true}\def\gbu@gvc{gvc}\def\gbu@zh{zh}\def\gbu@amber{amber}
+\ifx\gbu@lab\gbu@gvc
+  \def\gbu@cornerbase{assets/gbu-gvc-mini}
+  \def\gbu@cornerlogoheight{5.0mm}
+  \def\gbu@cornerclearance{14mm}
+\else
+  \def\gbu@cornerbase{assets/gbu-mini}
+  \def\gbu@cornerlogoheight{5.2mm}
+  \def\gbu@cornerclearance{9mm}
+\fi
+\def\gbu@cornerlogofile{\gbu@cornerbase\ifgbu@dark-light\fi.png}
+\usecolortheme{GBU}
+\usefonttheme{GBU}
+\useinnertheme{GBU}
+\useoutertheme{GBU}
+\ifx\gbu@section\gbu@true
+  \AtBeginSection{\begin{frame}[plain]\sectionpage\end{frame}}
+\fi
+\newenvironment{darkframes}{%
+  \gbu@darktrue%
+  \setbeamercolor{background canvas}{bg=gbuBlue}%
+  \setbeamercolor{normal text}{fg=white,bg=gbuBlue}%
+  \@for\gbu@role:=structure,local structure,frametitle,framesubtitle,caption,footnote,bibliography entry author,bibliography entry title,bibliography entry location,bibliography entry note\do{\setbeamercolor{\gbu@role}{fg=white}}%
+  \@for\gbu@role:=headline,footline\do{\setbeamercolor{\gbu@role}{fg=gbuSilver}}%
+  \@for\gbu@role:=alerted text,caption name,footnote mark,bibliography item\do{\setbeamercolor{\gbu@role}{fg=gbu@darkalert}}%
+  \@for\gbu@role:=itemize item,itemize subitem,itemize subsubitem,enumerate item,enumerate subitem,enumerate subsubitem\do{\setbeamercolor{\gbu@role}{fg=white}}%
+  \setbeamercolor{block title}{fg=white,bg=gbuSilver}%
+  \setbeamercolor{block title example}{fg=gbuSilver,bg=gbuGray}%
+  \setbeamercolor{block title alerted}{fg=gbu@darkalert,bg=gbu@alert}%
+  \@for\gbu@role:=block body,block body example,block body alerted\do{\setbeamercolor{\gbu@role}{fg=white,bg=gbuBlue!84!black}}%
+  \usebeamercolor[fg]{normal text}%
+}{}
+\endinput

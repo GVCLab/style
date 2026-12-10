@@ -1,0 +1,52 @@
+\ProvidesPackage{beamerouterthemeGBU}[2026/12/10 GBU slide exteriors]
+\RequirePackage{etoolbox}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{navigation symbols}{}
+\newcommand\gbu@drawcornerlogo{%
+  \ifx\gbu@cornerlogo\gbu@false\else
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=north east,inner sep=0pt]
+        at ([xshift=-7mm,yshift=-5.8mm]current page.north east)
+        {\includegraphics[height=\gbu@cornerlogoheight]{\gbu@cornerlogofile}};
+    \end{tikzpicture}%
+  \fi
+}
+\addtobeamertemplate{background}{}{%
+  \ifx\gbu@cornerlogo\gbu@all
+    \ifbeamer@plainframe\gbu@drawcornerlogo\fi
+  \fi
+}
+\defbeamertemplate*{headline}{GBU}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.9mm,dp=1.1mm,center]{headline}%
+    \gbu@drawcornerlogo%
+    \usebeamerfont{headline}\insertsectionhead
+    \ifx\insertsubsectionhead\@empty\else\hspace{1.8em}\insertsubsectionhead\fi
+  \end{beamercolorbox}%
+}
+\defbeamertemplate*{frametitle}{GBU}{%
+  \vspace{1.5mm}%
+  \begin{beamercolorbox}[wd=\dimexpr\textwidth\ifx\gbu@cornerlogo\gbu@false\else-\gbu@cornerclearance\fi\relax,left]{frametitle}%
+    {\usebeamerfont{frametitle}\strut\insertframetitle\par}%
+    \ifx\insertframesubtitle\@empty\else
+      \vspace{1mm}{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\strut\insertframesubtitle\par}%
+    \fi
+  \end{beamercolorbox}%
+}
+\newcommand\gbu@footfield[2]{%
+  \ifdefempty{#1}{}{\gbu@sep #2\def\gbu@sep{\enspace\textbullet\enspace}}}%
+\defbeamertemplate*{footline}{GBU}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.5mm,dp=1.8mm,leftskip=7mm,rightskip=7mm]{footline}%
+    \usebeamerfont{footline}%
+    \let\gbu@sep\@empty
+    \gbu@footfield\beamer@shortauthor{\insertshortauthor}%
+    \gbu@footfield\beamer@shorttitle{\textbf{\insertshorttitle}}%
+    \gbu@footfield\beamer@shortdate{\insertshortdate}%
+    \hfill\insertframenumber
+    \ifx\gbu@total\gbu@true\ /\ \inserttotalframenumber\fi
+  \end{beamercolorbox}%
+}
+\renewcommand\footnoterule{\kern-1pt{\usebeamercolor[fg]{normal text}\hrule width .40\textwidth height .4pt}\kern3pt}
+\setbeamertemplate{footnote}{\noindent\raggedright\usebeamerfont{footnote}%
+  {\usebeamercolor[fg]{footnote mark}\insertfootnotemark}%
+  {\usebeamercolor[fg]{footnote}\insertfootnotetext}\par}
+\endinput

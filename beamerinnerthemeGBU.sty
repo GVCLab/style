@@ -1,0 +1,147 @@
+\ProvidesPackage{beamerinnerthemeGBU}[2026/12/10 GBU slide interiors]
+\RequirePackage{tikz}
+\RequirePackage[skins]{tcolorbox}
+\newcommand\gbu@card@begin[2]{%
+  \par\usebeamercolor{#1}\usebeamercolor{#2}%
+  \tcolorbox[enhanced,sharp corners,boxrule=0pt,frame hidden,
+    borderline west={2.6pt}{0pt}{#1.bg},colback=#2.bg,
+    left=9pt,right=9pt,top=6pt,bottom=6pt,boxsep=0pt,before skip=6pt,after skip=6pt]%
+  \ifx\insertblocktitle\@empty\else
+    {\fontsize{11}{13.5}\selectfont\bfseries\color{#1.fg}\insertblocktitle\par}\vspace{2.5pt}%
+  \fi
+  \usebeamercolor[fg]{#2}\usebeamerfont{#2}%
+}
+\newcommand\gbu@card@end{\endtcolorbox}
+\setbeamertemplate{block begin}{\gbu@card@begin{block title}{block body}}
+\setbeamertemplate{block end}{\gbu@card@end}
+\setbeamertemplate{block example begin}{\gbu@card@begin{block title example}{block body example}}
+\setbeamertemplate{block example end}{\gbu@card@end}
+\setbeamertemplate{block alerted begin}{\gbu@card@begin{block title alerted}{block body alerted}}
+\setbeamertemplate{block alerted end}{\gbu@card@end}
+
+\def\gbu@logoheight{11mm}
+\ifx\gbu@logo\@empty
+  \ifx\gbu@lab\gbu@gvc
+    \def\gbu@logoheight{9.2mm}
+    \ifx\gbu@coverstyle\gbu@whitecover
+      \def\gbu@logo{assets/gbu-gvclab-logo.png}
+    \else
+      \def\gbu@logo{assets/gbu-gvclab-logo-light.png}
+    \fi
+  \else
+    \ifx\gbu@coverstyle\gbu@whitecover
+      \def\gbu@logo{assets/gbu-logo-blue.pdf}
+    \else
+      \def\gbu@logoheight{10.5mm}
+      \def\gbu@logo{assets/gbu-logo-outro.pdf}
+    \fi
+  \fi
+\fi
+\ifx\gbu@outrologo\@empty\def\gbu@outrologo{assets/gbu-logo-outro.pdf}\fi
+\ifx\gbu@lang\gbu@zh
+  \AtBeginDocument{\renewcommand\figurename{图}\renewcommand\tablename{表}}
+  \def\gbu@captionsep{：}
+  \def\gbu@thanks{感谢聆听！}
+  \def\gbu@outrotext{GVC Lab · 生成式视觉计算实验室}
+  \def\gbu@sectionlabel{第 \insertsectionnumber{} 节}
+\else
+  \def\gbu@captionsep{:\enspace}
+  \def\gbu@thanks{Thank You for Your Attention!}
+  \def\gbu@outrotext{GVC Lab \textperiodcentered\ Generative Visual Computing Lab}
+  \def\gbu@sectionlabel{SECTION \insertsectionnumber}
+\fi
+\def\gbu@url{https://gvclab.github.io}
+\ifx\gbu@lab\gbu@gvc\else
+  \def\gbu@url{https://www.gbu.edu.cn}
+  \ifx\gbu@lang\gbu@zh
+    \def\gbu@outrotext{大湾区大学 · Great Bay University}
+  \else
+    \def\gbu@outrotext{Great Bay University}
+  \fi
+\fi
+\newcommand\outrosubtitle[1]{\def\gbu@outrotext{#1}}
+\newcommand\outrourl[1]{\def\gbu@url{#1}}
+\newcommand\gbu@bluecorner{%
+  \ifx\gbu@cornerlogo\gbu@all
+    \node[anchor=north east,inner sep=0pt] at ([xshift=-7mm,yshift=-5.8mm]current page.north east)
+      {\begingroup\gbu@darktrue\includegraphics[height=\gbu@cornerlogoheight]{\gbu@cornerlogofile}\endgroup};%
+  \fi
+}
+\newcommand\maketitlepage{\begin{frame}[plain]\titlepage\end{frame}}
+\defbeamertemplate*{title page}{GBU}{%
+  \ifx\gbu@coverstyle\gbu@whitecover
+    \def\gbu@titleink{gbu@ink}\def\gbu@authorink{black}\def\gbu@metaInk{black}%
+  \else
+    \nointerlineskip\hbox to 0pt{%
+      \begin{tikzpicture}[remember picture,overlay]
+        \fill[gbuBlue] (current page.south west) rectangle (current page.north east);
+    \gbu@bluecorner
+      \end{tikzpicture}\hss}%
+    \def\gbu@titleink{white}\def\gbu@authorink{white}\def\gbu@metaInk{gbuSilver}%
+  \fi
+  \vspace*{3.5mm}%
+  \noindent\includegraphics[pagebox=mediabox,height=\gbu@logoheight,width=\textwidth,keepaspectratio]{\gbu@logo}\par
+  \vfill
+  {\usebeamerfont{title}\color{\gbu@titleink}\raggedright\inserttitle\par}%
+  \ifx\insertsubtitle\@empty\else
+    \vspace{1.8mm}{\usebeamerfont{subtitle}\color{\gbu@metaInk}\insertsubtitle\par}%
+  \fi
+  \ifx\gbu@coverstyle\gbu@whitecover
+    \vspace{9mm}%
+  \else
+    \vspace{4.5mm}\gbu@rule\vspace{5.5mm}%
+  \fi
+  {\usebeamerfont{author}\color{\gbu@authorink}\insertauthor\par}%
+  \ifx\insertinstitute\@empty\else
+    \vspace{3.5mm}{\usebeamerfont{institute}\color{\gbu@metaInk}\insertinstitute\par}%
+  \fi
+  \ifx\insertdate\@empty\else
+    \vspace{3.5mm}{\usebeamerfont{date}\color{\gbu@metaInk}\insertdate\par}%
+  \fi
+  \vspace*{4mm}%
+}
+\setbeamertemplate{itemize item}{\raisebox{.15ex}{\rule{5.2pt}{5.2pt}}}
+\setbeamertemplate{itemize subitem}{\raisebox{.15ex}{\rule{4.5pt}{4.5pt}}}
+\setbeamertemplate{itemize subsubitem}{\raisebox{.15ex}{\rule{4.2pt}{4.2pt}}}
+\setbeamertemplate{enumerate item}{\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{\insertenumlabel.\insertsubenumlabel}
+\setbeamertemplate{enumerate subsubitem}{\insertenumlabel.\insertsubenumlabel.\insertsubsubenumlabel}
+\setbeamertemplate{caption}{%
+  {\usebeamerfont{caption}\usebeamercolor[fg]{caption name}\insertcaptionname\gbu@captionsep}%
+  {\usebeamerfont{caption}\usebeamercolor[fg]{caption}\insertcaption}%
+}
+\setbeamertemplate{bibliography item}[text]
+\newcommand\gbu@rule{\noindent{\color{gbuOrange}\rule{2.4mm}{2.4mm}}\hspace{1.3mm}%
+  {\color{gbuSilver}\raisebox{1.05mm}{\rule{\dimexpr\linewidth-3.7mm\relax}{.45pt}}}\par}
+\newcommand\makethankyou[1][\gbu@thanks]{%
+  \begin{frame}[plain,c]%
+    \ifx\gbu@cornerlogo\gbu@true\gbu@drawcornerlogo\fi\vfill\centering #1\par\vfill\vfill\end{frame}}
+\newcommand\makeoutro{%
+  \begingroup
+  \gbu@darktrue%
+  \setbeamercolor{background canvas}{bg=gbuBlue}%
+  \begin{frame}[plain,c]
+    \noindent\includegraphics[pagebox=mediabox,height=\gbu@logoheight,width=\textwidth,keepaspectratio]{\gbu@outrologo}\par
+    \vspace{4mm}\gbu@rule
+    \ifx\gbu@outrotext\@empty\else
+      \vspace{3mm}{\color{gbuSilver}\small\gbu@outrotext\par}%
+    \fi
+    \ifx\gbu@url\@empty\else
+      \vspace{1mm}{\color{gbuSilver}\footnotesize\url{\gbu@url}\par}%
+    \fi
+  \end{frame}%
+  \endgroup
+}
+\defbeamertemplate*{section page}{GBU}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[gbuBlue] (current page.south west) rectangle (current page.north east);
+    \gbu@bluecorner
+    \node[anchor=west,inner sep=0pt,text=gbuSilver] at ([xshift=7mm]current page.west)
+      {\begin{minipage}{\textwidth}
+        \small\gbu@sectionlabel\par\medskip
+        {\Large\bfseries\color{white}\insertsectionhead\par}\medskip
+        \gbu@rule
+      \end{minipage}};
+  \end{tikzpicture}%
+}
+\endinput

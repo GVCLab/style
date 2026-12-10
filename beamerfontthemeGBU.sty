@@ -1,0 +1,50 @@
+\ProvidesPackage{beamerfontthemeGBU}[2026/12/10 GBU typography]
+\RequirePackage{iftex}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{PTSans,PTMono}
+  \newcommand\gbu@captionfont{\fontfamily{PTSansCaption-TLF}\selectfont}
+\else
+  \RequirePackage{fontspec}
+  \setsansfont{PTS55F.ttf}[BoldFont=PTS75F.ttf,ItalicFont=PTS56F.ttf,BoldItalicFont=PTS76F.ttf]
+  \setmonofont{PTM55F.ttf}[BoldFont=PTM75F.ttf]
+  \newfontfamily\gbu@captionfont{PTC55F.ttf}[BoldFont=PTC75F.ttf]
+\fi
+\ifx\gbu@lang\gbu@zh
+  \ifXeTeX
+    \RequirePackage{xeCJK}
+    \xeCJKsetup{CJKmath=true}
+    \newcommand\gbu@cjkfonts[2]{%
+      \setCJKmainfont{#1}[Scale=.95,#2]%
+      \setCJKsansfont{#1}[Scale=.95,#2]%
+      \setCJKmonofont{#1}[Scale=.95,#2]}
+    \IfFontExistsTF{Noto Sans CJK SC}{\gbu@cjkfonts{Noto Sans CJK SC}{}}{%
+      \IfFontExistsTF{Hiragino Sans GB W6}{%
+        \gbu@cjkfonts{Hiragino Sans GB}{BoldFont={Hiragino Sans GB W6},AutoFakeSlant=.18}%
+      }{\gbu@cjkfonts{FandolHei-Regular.otf}{BoldFont=FandolHei-Bold.otf,AutoFakeSlant=.18}}}
+  \else
+    \ifLuaTeX
+      \RequirePackage[fontset=fandol,scheme=plain]{ctex}
+    \else
+      \PackageError{beamerfontthemeGBU}{Chinese slides require XeLaTeX}{Use XeLaTeX, or choose lang=en for an English-only deck.}
+    \fi
+  \fi
+\fi
+\renewcommand\familydefault{\sfdefault}
+\newcommand\gbu@size[2]{\fontsize{#1}{#2}\selectfont}
+\setbeamerfont{title}{size=\gbu@size{20.5}{24},series=\bfseries}
+\setbeamerfont{subtitle}{size=\gbu@size{12}{15},series=\mdseries}
+\setbeamerfont{author}{size=\gbu@size{10}{13.5},series=\bfseries}
+\setbeamerfont{institute}{size=\gbu@size{8}{11},family=\gbu@captionfont}
+\setbeamerfont{date}{size=\gbu@size{9}{12},family=\gbu@captionfont}
+\setbeamerfont{frametitle}{size=\gbu@size{14.4}{18},series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\gbu@size{12}{15},series=\bfseries}
+\setbeamerfont{headline}{size=\gbu@size{6}{8},family=\gbu@captionfont,series=\bfseries}
+\setbeamerfont{footline}{size=\gbu@size{6}{8},family=\gbu@captionfont}
+\setbeamerfont{block title}{size=\gbu@size{12}{14},series=\mdseries}
+\setbeamerfont{block title example}{parent=block title}
+\setbeamerfont{block title alerted}{parent=block title,series=\bfseries}
+\setbeamerfont{alerted text}{series=\bfseries}
+\setbeamerfont{caption}{size=\gbu@size{10}{12}}
+\setbeamerfont{footnote}{size=\gbu@size{8}{10}}
+\endinput
