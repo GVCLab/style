@@ -10,7 +10,7 @@
 
 ## 使用
 
-双击 `index.html`（16:9）或 `index-4x3.html`（4:3），无需安装依赖或启动服务器。分享时保留整个文件夹；也可运行 `python3 build-standalone.py`，生成同目录的 `standalone.html`（16:9）、`standalone-4x3.html`（4:3）和可编辑的 `index-4x3.html`，所有样式、脚本、Logo 和英文字体均内嵌，单个文件即可离线演示。
+双击 `index.html`（16:9）或 `index-4x3.html`（4:3），无需安装依赖或启动服务器。分享多文件版本时保留根目录 `assets/` 和 `html/`；也可在仓库根目录运行 `python3 scripts/build-html.py`，生成同目录的 `standalone.html`（16:9）、`standalone-4x3.html`（4:3）和可编辑的 `index-4x3.html`，所有样式、脚本、Logo 和英文字体均内嵌，单个文件即可离线演示。
 
 - 左右方向键、空格、PageUp / PageDown：翻页
 - Home / End：首页 / 末页
@@ -56,8 +56,8 @@
 - `index.html` / `index-4x3.html`：16:9 / 4:3 可编辑的九页示例（修改 16:9 源文件后运行生成脚本同步两种比例）
 - `theme.css`：配色、字体、布局、总览与打印样式
 - `theme.js`：导航、翻页、主题切换、全屏和触摸支持
-- `assets/`：仓库原始 Logo、由 PDF 转换的 GBU Logo 和 PT Sans 字体
-- `build-standalone.py`：离线单文件生成脚本（仅 Python 标准库）
+- `../assets/`：各格式共享的 Logo 与字体（英文字体位于 `fonts/`）
+- `scripts/build-html.py`：离线单文件生成脚本（仅 Python 标准库）
 
 中文字体按系统顺序回退至 Noto Sans CJK SC / PingFang SC / Microsoft YaHei / sans-serif，未内嵌中文字库，跨系统字形和换行可能略有差异。公式示例使用原生 HTML 上下标，复杂 LaTeX 公式可另接本地 MathJax 或 KaTeX。本主题未引入在线 CDN。
 

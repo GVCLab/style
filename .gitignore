@@ -12,3 +12,11 @@
 *-blx.bib
 .DS_Store
 /preview/
+
+node_modules/
+__pycache__/
+*.pyc
+
+.build/
+
+~$*

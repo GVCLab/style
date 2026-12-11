@@ -1,18 +1,23 @@
 LATEX = xelatex
 FLAGS = -interaction=nonstopmode -halt-on-error -file-line-error
 
-.PHONY: all pdf gvc gbu fourthree png clean
-all: pdf
+.PHONY: all latex html pptx pdf gvc gbu fourthree png clean
+all: latex html pptx
+latex: pdf
+html:
+	python3 scripts/build-html.py
+pptx:
+	node pptx/build.cjs
 pdf: gvc gbu fourthree
 gvc: main.pdf
 gbu: main-gbu.pdf
 fourthree: main-4x3.pdf main-gbu-4x3.pdf
 
-THEME := $(wildcard *.sty assets/*)
+THEME := $(wildcard latex/*.sty latex/*.tex assets/*)
 main-4x3.pdf: main.tex
 main-gbu-4x3.pdf: main-gbu.tex
 
-main.pdf main-gbu.pdf main-4x3.pdf main-gbu-4x3.pdf: %.pdf: %.tex references.bib $(THEME)
+main.pdf main-gbu.pdf main-4x3.pdf main-gbu-4x3.pdf: %.pdf: %.tex latex/references.bib $(THEME)
 	$(LATEX) $(FLAGS) $*.tex
 	bibtex $*
 	$(LATEX) $(FLAGS) $*.tex

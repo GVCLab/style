@@ -1,0 +1,15 @@
+{
+  "name": "gvclab-style",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:html": "python3 scripts/build-html.py",
+    "build:pptx": "node pptx/build.cjs",
+    "build": "npm run build:html && npm run build:pptx"
+  },
+  "dependencies": {
+    "jszip": "3.10.1",
+    "pptxgenjs": "3.12.0",
+    "sharp": "^0.33.0"
+  }
+}

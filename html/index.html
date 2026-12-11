@@ -1,20 +1,285 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="GBU / GVC Lab 16:9 HTML 演示主题，支持离线演示。"><title>GBU / GVC Lab · HTML 演示主题</title><link rel="stylesheet" href="theme.css"></head>
-<!-- 主题设置：aspect=16:9/4:3；lab=gvc/gbu；cover=blue/white；accent=orange/amber；navbar/cornerlogo/totalframes=true/false -->
-<body data-aspect="16:9" data-lab="gvc" data-cover="blue" data-accent="orange" data-navbar="true" data-cornerlogo="true" data-totalframes="true" data-author="报告人" data-short-title="生成式视频研究" data-date="2026 年 12 月 10 日">
-<main class="stage" aria-label="幻灯片演示"><div class="deck">
-<!-- 每个 section.slide 是一页；data-section 相同的页面属于同一章节。 -->
-<section class="slide cover" aria-label="封面"><img class="brand" data-brand="cover" alt="大湾区大学与 GVC Lab 联名标志"><div class="cover-main"><h1>生成式视觉计算：从图像到视频</h1><p class="subtitle">Generative Visual Computing: From Images to Video</p><div class="rule"></div><p class="author">报告人<br>your.name@gbu.edu.cn</p><p class="institute">大湾区大学 · 生成式视觉计算实验室（GVC Lab）</p><p class="date">2026 年 12 月 10 日</p></div></section>
-<section class="slide" data-section="研究背景"><h2>从单帧到连续视频</h2><h3>任务与研究目标</h3><div class="content"><p><span class="structure">任务：</span>以参考图像为条件，生成具有<span class="alert">时间一致性</span>的视频。</p><ul><li>保持角色外观与场景结构</li><li>控制跨帧运动与细节<ul><li>使用姿态或轨迹作为运动条件<ul><li>按片段生成，并对齐相邻片段</li></ul></li></ul></li></ul><ol><li>以扩散模型为基线 <a href="#slide-7">[2]</a><ol><li>预测扰动并优化重建目标</li></ol></li></ol><div class="formula" aria-label="损失等于噪声预测误差平方的期望">ℒ = 𝔼 [ ‖ε − ε<sub>θ</sub>(x<sub>t</sub>, t)‖<sub>2</sub><sup>2</sup> ]</div></div></section>
-<section class="slide" data-section="研究背景"><h2>方法与约束</h2><div class="content"><div class="card"><h4>研究问题</h4><p>如何在长序列中兼顾角色一致性、画面质量和推理延迟？</p></div><div class="card example"><h4>示例：流式肖像动画</h4><p>以单张肖像和连续运动信号驱动视频生成，例如 PersonaLive。</p></div><div class="card warning"><h4>评价时的注意事项</h4><p>帧率不能代替首帧延迟；两个指标应分别报告。</p></div></div><p class="footnote">实验室主页：<a href="https://gvclab.github.io" target="_blank" rel="noopener">https://gvclab.github.io</a></p></section>
-<section class="slide" data-section="研究背景"><h2>推理流程</h2><div class="content"><figure><div class="pipeline" aria-label="条件输入、特征编码、流式去噪、帧输出"><div class="node">条件输入<br>Reference</div><div class="edge"></div><div class="node">特征编码<br>Encoder</div><div class="edge"></div><div class="node">流式去噪<br>Denoiser</div><div class="edge"></div><div class="node">帧输出<br>Video</div></div><figcaption><b>图：</b>流式视频生成的概念流程。</figcaption></figure></div><p class="footnote">流程仅用于展示版式，不代表具体论文的完整架构。</p></section>
-<section class="slide" data-section="实验与讨论"><h2>结果对比</h2><h3>排版示例，非实测结果</h3><div class="content"><table><caption><span class="structure">表：</span>虚构数据，仅用于演示表格版式。</caption><thead><tr><th scope="col">方法</th><th scope="col">首帧延迟（ms）</th><th scope="col">帧率（fps）</th><th scope="col">显存（GB）</th></tr></thead><tbody><tr><td>离线基线</td><td>640</td><td>12</td><td>11.4</td></tr><tr><td>分段推理</td><td>310</td><td>20</td><td>8.3</td></tr><tr><td>流式推理</td><td><b>180</b></td><td><b>28</b></td><td><b>7.6</b></td></tr></tbody></table></div></section>
-<section class="slide dark" data-section="实验与讨论"><h2>三个值得关注的问题</h2><h3>Takeaways</h3><div class="content"><ul><li><span class="alert">看起来像谁？</span>衡量长序列中的角色一致性。</li><li><span class="alert">什么时候能看到？</span>分别报告首帧延迟与持续帧率。</li><li><span class="alert">在哪些条件下失效？</span>展示快速运动与遮挡场景。</li></ul></div></section>
-<section class="slide" data-section="参考文献"><h2>参考文献</h2><div class="content"><ol class="refs"><li>GVC Lab. <i>PersonaLive: Expressive Portrait Image Animation for Live Streaming.</i><br><a href="https://github.com/GVCLab/PersonaLive" target="_blank" rel="noopener">https://github.com/GVCLab/PersonaLive</a></li><li>Jonathan Ho, Ajay Jain, and Pieter Abbeel. “Denoising Diffusion Probabilistic Models.” In: <i>Advances in Neural Information Processing Systems.</i> Vol. 33. 2020, pp. 6840–6851.</li></ol></div></section>
-<section class="slide thanks" aria-label="致谢"><p>感谢聆听！欢迎交流与提问。</p></section>
-<section class="slide outro" aria-label="封底"><img class="brand" data-brand="outro" alt="大湾区大学标志"><div class="rule"></div><p data-outro-text>GVC Lab · 生成式视觉计算实验室</p><p><a data-outro-url href="https://gvclab.github.io">https://gvclab.github.io</a></p></section>
-</div></main>
-<div class="controls" aria-label="演示控制"><button id="prev" aria-label="上一页">上一页</button><span class="count" id="count" aria-live="polite"></span><button id="next" aria-label="下一页">下一页</button><span class="divider"></span><button id="overview" aria-pressed="false">总览</button><button id="fullscreen">全屏</button><button id="settings">设置</button><button id="print" class="optional">打印 / PDF</button><button id="help" class="optional" aria-label="快捷键帮助">?</button></div><div class="progress" aria-hidden="true"></div><div class="sr-only" id="announce" aria-live="polite"></div>
-<dialog id="options"><button class="close" data-close>关闭</button><h2>主题设置</h2><label>画幅<select data-option="aspect"><option value="16:9">16:9 宽屏</option><option value="4:3">4:3 标准</option></select></label><label>品牌<select data-option="lab"><option value="gvc">GBU / GVC Lab 联名</option><option value="gbu">GBU 纯校徽</option></select></label><label>封面<select data-option="cover"><option value="blue">量子蓝</option><option value="white">白底</option></select></label><label>强调色<select data-option="accent"><option value="orange">橙色</option><option value="amber">琥珀色</option></select></label><label>章节导航<input type="checkbox" data-option="navbar"></label><label>内容页角标<input type="checkbox" data-option="cornerlogo"></label><label>显示总页数<input type="checkbox" data-option="totalframes"></label></dialog>
-<dialog id="shortcuts"><button class="close" data-close>关闭</button><h2>快捷键</h2><p><kbd>←</kbd> / <kbd>→</kbd> 或空格：翻页</p><p><kbd>Home</kbd> / <kbd>End</kbd>：首页 / 末页</p><p><kbd>O</kbd>：总览　<kbd>F</kbd>：全屏</p><p><kbd>B</kbd>：黑屏　<kbd>?</kbd>：帮助</p><p><kbd>Esc</kbd>：关闭弹窗 / 退出总览或黑屏</p><p>触摸屏可左右滑动翻页。打印时每页一张幻灯片，比例跟随当前画幅。</p></dialog>
-<script src="theme.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="GBU / GVC Lab 16:9 HTML 演示主题，支持离线演示。"
+    />
+    <title>GBU / GVC Lab · HTML 演示主题</title>
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <!-- 主题设置：aspect=16:9/4:3；lab=gvc/gbu；cover=blue/white；accent=orange/amber；navbar/cornerlogo/totalframes=true/false -->
+  <body
+    data-aspect="16:9"
+    data-lab="gvc"
+    data-cover="blue"
+    data-accent="orange"
+    data-navbar="true"
+    data-cornerlogo="true"
+    data-totalframes="true"
+    data-author="报告人"
+    data-short-title="生成式视频研究"
+    data-date="2026 年 12 月 10 日"
+  >
+    <main class="stage" aria-label="幻灯片演示">
+      <div class="deck">
+        <!-- 每个 section.slide 是一页；data-section 相同的页面属于同一章节。 -->
+        <section class="slide cover" aria-label="封面">
+          <img
+            class="brand"
+            data-brand="cover"
+            alt="大湾区大学与 GVC Lab 联名标志"
+          />
+          <div class="cover-main">
+            <h1>生成式视觉计算：从图像到视频</h1>
+            <p class="subtitle">
+              Generative Visual Computing: From Images to Video
+            </p>
+            <div class="rule"></div>
+            <p class="author">报告人<br />your.name@gbu.edu.cn</p>
+            <p class="institute">
+              大湾区大学 · 生成式视觉计算实验室（GVC Lab）
+            </p>
+            <p class="date">2026 年 12 月 10 日</p>
+          </div>
+        </section>
+        <section class="slide" data-section="研究背景">
+          <h2>从单帧到连续视频</h2>
+          <h3>任务与研究目标</h3>
+          <div class="content">
+            <p>
+              <span class="structure">任务：</span
+              >以参考图像为条件，生成具有<span class="alert">时间一致性</span
+              >的视频。
+            </p>
+            <ul>
+              <li>保持角色外观与场景结构</li>
+              <li>
+                控制跨帧运动与细节
+                <ul>
+                  <li>
+                    使用姿态或轨迹作为运动条件
+                    <ul>
+                      <li>按片段生成，并对齐相邻片段</li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+            <ol>
+              <li>
+                以扩散模型为基线 <a href="#slide-7">[2]</a>
+                <ol>
+                  <li>预测扰动并优化重建目标</li>
+                </ol>
+              </li>
+            </ol>
+            <div class="formula" aria-label="损失等于噪声预测误差平方的期望">
+              ℒ = 𝔼 [ ‖ε − ε<sub>θ</sub>(x<sub>t</sub>, t)‖<sub>2</sub
+              ><sup>2</sup> ]
+            </div>
+          </div>
+        </section>
+        <section class="slide" data-section="研究背景">
+          <h2>方法与约束</h2>
+          <div class="content">
+            <div class="card">
+              <h4>研究问题</h4>
+              <p>如何在长序列中兼顾角色一致性、画面质量和推理延迟？</p>
+            </div>
+            <div class="card example">
+              <h4>示例：流式肖像动画</h4>
+              <p>以单张肖像和连续运动信号驱动视频生成，例如 PersonaLive。</p>
+            </div>
+            <div class="card warning">
+              <h4>评价时的注意事项</h4>
+              <p>帧率不能代替首帧延迟；两个指标应分别报告。</p>
+            </div>
+          </div>
+          <p class="footnote">
+            实验室主页：<a
+              href="https://gvclab.github.io"
+              target="_blank"
+              rel="noopener"
+              >https://gvclab.github.io</a
+            >
+          </p>
+        </section>
+        <section class="slide" data-section="研究背景">
+          <h2>推理流程</h2>
+          <div class="content">
+            <figure>
+              <div
+                class="pipeline"
+                aria-label="条件输入、特征编码、流式去噪、帧输出"
+              >
+                <div class="node">条件输入<br />Reference</div>
+                <div class="edge"></div>
+                <div class="node">特征编码<br />Encoder</div>
+                <div class="edge"></div>
+                <div class="node">流式去噪<br />Denoiser</div>
+                <div class="edge"></div>
+                <div class="node">帧输出<br />Video</div>
+              </div>
+              <figcaption><b>图：</b>流式视频生成的概念流程。</figcaption>
+            </figure>
+          </div>
+          <p class="footnote">流程仅用于展示版式，不代表具体论文的完整架构。</p>
+        </section>
+        <section class="slide" data-section="实验与讨论">
+          <h2>结果对比</h2>
+          <h3>排版示例，非实测结果</h3>
+          <div class="content">
+            <table>
+              <caption>
+                <span class="structure">表：</span
+                >虚构数据，仅用于演示表格版式。
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">方法</th>
+                  <th scope="col">首帧延迟（ms）</th>
+                  <th scope="col">帧率（fps）</th>
+                  <th scope="col">显存（GB）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>离线基线</td>
+                  <td>640</td>
+                  <td>12</td>
+                  <td>11.4</td>
+                </tr>
+                <tr>
+                  <td>分段推理</td>
+                  <td>310</td>
+                  <td>20</td>
+                  <td>8.3</td>
+                </tr>
+                <tr>
+                  <td>流式推理</td>
+                  <td><b>180</b></td>
+                  <td><b>28</b></td>
+                  <td><b>7.6</b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section class="slide dark" data-section="实验与讨论">
+          <h2>三个值得关注的问题</h2>
+          <h3>Takeaways</h3>
+          <div class="content">
+            <ul>
+              <li>
+                <span class="alert">看起来像谁？</span
+                >衡量长序列中的角色一致性。
+              </li>
+              <li>
+                <span class="alert">什么时候能看到？</span
+                >分别报告首帧延迟与持续帧率。
+              </li>
+              <li>
+                <span class="alert">在哪些条件下失效？</span
+                >展示快速运动与遮挡场景。
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section class="slide" data-section="参考文献">
+          <h2>参考文献</h2>
+          <div class="content">
+            <ol class="refs">
+              <li>
+                GVC Lab.
+                <i
+                  >PersonaLive: Expressive Portrait Image Animation for Live
+                  Streaming.</i
+                ><br /><a
+                  href="https://github.com/GVCLab/PersonaLive"
+                  target="_blank"
+                  rel="noopener"
+                  >https://github.com/GVCLab/PersonaLive</a
+                >
+              </li>
+              <li>
+                Jonathan Ho, Ajay Jain, and Pieter Abbeel. “Denoising Diffusion
+                Probabilistic Models.” In:
+                <i>Advances in Neural Information Processing Systems.</i> Vol.
+                33. 2020, pp. 6840–6851.
+              </li>
+            </ol>
+          </div>
+        </section>
+        <section class="slide thanks" aria-label="致谢">
+          <p>感谢聆听！欢迎交流与提问。</p>
+        </section>
+        <section class="slide outro" aria-label="封底">
+          <img class="brand" data-brand="outro" alt="大湾区大学标志" />
+          <div class="rule"></div>
+          <p data-outro-text>GVC Lab · 生成式视觉计算实验室</p>
+          <p>
+            <a data-outro-url href="https://gvclab.github.io"
+              >https://gvclab.github.io</a
+            >
+          </p>
+        </section>
+      </div>
+    </main>
+    <div class="controls" aria-label="演示控制">
+      <button id="prev" aria-label="上一页">上一页</button
+      ><span class="count" id="count" aria-live="polite"></span
+      ><button id="next" aria-label="下一页">下一页</button
+      ><span class="divider"></span
+      ><button id="overview" aria-pressed="false">总览</button
+      ><button id="fullscreen">全屏</button><button id="settings">设置</button
+      ><button id="print" class="optional">打印 / PDF</button
+      ><button id="help" class="optional" aria-label="快捷键帮助">?</button>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="sr-only" id="announce" aria-live="polite"></div>
+    <dialog id="options">
+      <button class="close" data-close>关闭</button>
+      <h2>主题设置</h2>
+      <label
+        >画幅<select data-option="aspect">
+          <option value="16:9">16:9 宽屏</option>
+          <option value="4:3">4:3 标准</option>
+        </select></label
+      ><label
+        >品牌<select data-option="lab">
+          <option value="gvc">GBU / GVC Lab 联名</option>
+          <option value="gbu">GBU 纯校徽</option>
+        </select></label
+      ><label
+        >封面<select data-option="cover">
+          <option value="blue">量子蓝</option>
+          <option value="white">白底</option>
+        </select></label
+      ><label
+        >强调色<select data-option="accent">
+          <option value="orange">橙色</option>
+          <option value="amber">琥珀色</option>
+        </select></label
+      ><label>章节导航<input type="checkbox" data-option="navbar" /></label
+      ><label
+        >内容页角标<input type="checkbox" data-option="cornerlogo" /></label
+      ><label
+        >显示总页数<input type="checkbox" data-option="totalframes"
+      /></label>
+    </dialog>
+    <dialog id="shortcuts">
+      <button class="close" data-close>关闭</button>
+      <h2>快捷键</h2>
+      <p><kbd>←</kbd> / <kbd>→</kbd> 或空格：翻页</p>
+      <p><kbd>Home</kbd> / <kbd>End</kbd>：首页 / 末页</p>
+      <p><kbd>O</kbd>：总览　<kbd>F</kbd>：全屏</p>
+      <p><kbd>B</kbd>：黑屏　<kbd>?</kbd>：帮助</p>
+      <p><kbd>Esc</kbd>：关闭弹窗 / 退出总览或黑屏</p>
+      <p>触摸屏可左右滑动翻页。打印时每页一张幻灯片，比例跟随当前画幅。</p>
+    </dialog>
+    <script src="theme.js"></script>
+  </body>
+</html>
