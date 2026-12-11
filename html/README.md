@@ -1,10 +1,16 @@
 # GBU / GVC Lab HTML 演示主题
 
-依据 [GVCLab/style](https://github.com/GVCLab/style) 的 `9db631f45c6b60d3f413d2ace90dd44814ffbebc` 制作。保留 16:9、量子蓝（#0E00B2）、橙色强调（#FF4A05）、居中章节导航、平面内容块和原始标志素材。示例内容沿用原仓库九页，表格数字明确为虚构排版数据。
+依据 [GVCLab/style](https://github.com/GVCLab/style) 的 `9db631f45c6b60d3f413d2ace90dd44814ffbebc` 制作。提供 16:9 和 4:3 两种画幅，保留量子蓝（#0E00B2）、橙色强调（#FF4A05）、居中章节导航、平面内容块和原始标志素材。示例内容沿用原仓库九页，表格数字明确为虚构排版数据。
+
+## 在线预览
+
+[预览首页](https://gvclab.github.io/style/) · [16:9](https://gvclab.github.io/style/html/index.html) · [4:3](https://gvclab.github.io/style/html/index-4x3.html)
+
+“设置”中切换画幅会重新排版，图片和 Logo 保持原比例。打印页面跟随当前选择的画幅。也可给任一 HTML 入口添加 `?aspect=4:3` 或 `?aspect=16:9`。
 
 ## 使用
 
-双击 `index.html`，无需安装依赖或启动服务器。分享时保留整个文件夹；也可运行 `python3 build-standalone.py`，生成同目录的 `standalone.html`，所有样式、脚本、Logo 和英文字体均内嵌，单个文件即可离线演示。
+双击 `index.html`（16:9）或 `index-4x3.html`（4:3），无需安装依赖或启动服务器。分享时保留整个文件夹；也可运行 `python3 build-standalone.py`，生成同目录的 `standalone.html`（16:9）、`standalone-4x3.html`（4:3）和可编辑的 `index-4x3.html`，所有样式、脚本、Logo 和英文字体均内嵌，单个文件即可离线演示。
 
 - 左右方向键、空格、PageUp / PageDown：翻页
 - Home / End：首页 / 末页
@@ -12,7 +18,7 @@
 - F：全屏；B：黑屏；?：帮助；Esc：退出总览、黑屏或弹窗
 - 触摸屏可左右滑动。顶部章节标题支持点击跳转。
 - “设置”可即时切换品牌、封面、强调色、导航、角标和总页数。临时切换不会写回文件。
-- “打印 / PDF”使用浏览器打印。选择保存为 PDF，关闭页眉页脚，使用 CSS 定义的 16:9 页面、无边距，并开启背景图形。
+- “打印 / PDF”使用浏览器打印。选择保存为 PDF，关闭页眉页脚，使用跟随当前画幅的 CSS 页面、无边距，并开启背景图形。
 
 ## 编辑内容
 
@@ -28,12 +34,13 @@
 </section>
 ```
 
-常用版式：`.cover` 封面、`.dark` 蓝底内容页、`.thanks` 致谢、`.outro` 封底；内容块使用 `.card`、`.card.example`、`.card.warning`。`.footnote` 为脚注。标题和角标应保留足够间距。默认画布 1280 × 720，浏览器整体缩放而不重排正文；新增大量内容时应拆页。
+常用版式：`.cover` 封面、`.dark` 蓝底内容页、`.thanks` 致谢、`.outro` 封底；内容块使用 `.card`、`.card.example`、`.card.warning`。`.footnote` 为脚注。标题和角标应保留足够间距。16:9 画布为 1280 × 720，4:3 画布为 960 × 720，浏览器整体缩放而不重排正文；新增大量内容时应拆页。
 
 默认设置位于 `<body>` 的 `data-*` 属性：
 
 | 属性 | 可选值 |
 | --- | --- |
+| data-aspect | 16:9 / 4:3 |
 | data-lab | gvc / gbu |
 | data-cover | blue / white |
 | data-accent | orange / amber |
@@ -46,7 +53,7 @@
 
 ## 文件
 
-- `index.html`：可编辑的九页示例
+- `index.html` / `index-4x3.html`：16:9 / 4:3 可编辑的九页示例（修改 16:9 源文件后运行生成脚本同步两种比例）
 - `theme.css`：配色、字体、布局、总览与打印样式
 - `theme.js`：导航、翻页、主题切换、全屏和触摸支持
 - `assets/`：仓库原始 Logo、由 PDF 转换的 GBU Logo 和 PT Sans 字体
@@ -59,3 +66,5 @@
 ## 验证范围
 
 2026-12-11：Chrome 中检查九页渲染、图片和字体加载、键盘翻页、章节跳转、总览和四种品牌 / 封面组合。单文件版本在 390 × 844 触摸视口与离线网络模拟下通过资源及控件尺寸检查。通过 Chrome 实际打印为九页 960 × 540 pt 的 16:9 PDF，并渲染检查输出。尚未在 Safari、Firefox 或其他操作系统实测。
+
+新增画幅验证：两种 HTML 画幅均检查九页边界及画幅切换；4:3 实际打印为九页 720 × 540 pt 的 PDF，并渲染检查页面。对应的 GBU / GVC 两个 4:3 LaTeX PDF 均编译为九页。

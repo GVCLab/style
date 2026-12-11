@@ -1,5 +1,9 @@
 % !TeX program = xelatex
-\documentclass[aspectratio=169]{beamer}
+\ifdefined\GBUfourthree
+  \documentclass[aspectratio=43]{beamer}
+\else
+  \documentclass[aspectratio=169]{beamer}
+\fi
 \usetheme[lab=gbu]{GBU}
 \usepackage{booktabs}
 \usepackage[backend=bibtex,style=numeric]{biblatex}
@@ -50,7 +54,8 @@
 \begin{frame}{推理流程}
   \begin{figure}
     \centering
-    \begin{tikzpicture}[node distance=0,stage/.style={draw=gbuBlue,fill=gbuBlue!6!white,line width=.8pt,minimum width=24mm,minimum height=14mm,align=center,font=\small}]
+    \ifdefined\GBUfourthree\def\gbuFlowScale{.99}\else\def\gbuFlowScale{1}\fi
+    \begin{tikzpicture}[scale=\gbuFlowScale,transform shape,node distance=0,stage/.style={draw=gbuBlue,fill=gbuBlue!6!white,line width=.8pt,minimum width=24mm,minimum height=14mm,align=center,font=\small}]
       \node[stage] (a) at (0,0) {条件输入\\Reference};
       \node[stage] (b) at (3.0,0) {特征编码\\Encoder};
       \node[stage] (c) at (6.0,0) {流式去噪\\Denoiser};

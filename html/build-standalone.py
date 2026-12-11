@@ -2,7 +2,8 @@
 from pathlib import Path
 import base64
 p = Path(__file__).resolve().parent
-html = (p / 'index.html').read_text()
+source = (p / 'index.html').read_text(encoding='utf-8')
+html = source
 css = (p / 'theme.css').read_text()
 js = (p / 'theme.js').read_text()
 for f in (p / 'assets').iterdir():
@@ -17,4 +18,6 @@ if license_file.exists():
     html = html.replace('</head>', '<!-- PT Sans font license\n' + license_file.read_text(encoding='cp1252').replace('--', '—') + '\n--></head>')
 html = html.replace('<link rel="stylesheet" href="theme.css">', '<style>' + css + '</style>')
 html = html.replace('<script src="theme.js"></script>', '<script>' + js + '</script>')
-(p / 'standalone.html').write_text(html)
+(p / 'standalone.html').write_text(html, encoding='utf-8')
+(p / 'index-4x3.html').write_text(source.replace('data-aspect="16:9"', 'data-aspect="4:3"', 1), encoding='utf-8')
+(p / 'standalone-4x3.html').write_text(html.replace('data-aspect="16:9"', 'data-aspect="4:3"', 1), encoding='utf-8')
