@@ -1,5 +1,10 @@
 LATEX = xelatex
 FLAGS = -interaction=nonstopmode -halt-on-error -file-line-error
+PDF_DIR = docs/pdf
+BUILD_DIR = .build/latex
+STEMS = main main-gbu main-4x3 main-gbu-4x3
+PDFS = $(addprefix $(PDF_DIR)/,$(addsuffix .pdf,$(STEMS)))
+THEME := $(wildcard latex/*.sty latex/*.tex assets/*)
 
 .PHONY: all latex html pptx pdf gvc gbu fourthree png clean
 all: latex html pptx
@@ -8,27 +13,23 @@ html:
 	python3 scripts/build-html.py
 pptx:
 	node pptx/build.cjs
-pdf: gvc gbu fourthree
-gvc: main.pdf
-gbu: main-gbu.pdf
-fourthree: main-4x3.pdf main-gbu-4x3.pdf
+pdf: $(PDFS)
+gvc: $(PDF_DIR)/main.pdf
+gbu: $(PDF_DIR)/main-gbu.pdf
+fourthree: $(PDF_DIR)/main-4x3.pdf $(PDF_DIR)/main-gbu-4x3.pdf
 
-THEME := $(wildcard latex/*.sty latex/*.tex assets/*)
-main-4x3.pdf: main.tex
-main-gbu-4x3.pdf: main-gbu.tex
-
-main.pdf main-gbu.pdf main-4x3.pdf main-gbu-4x3.pdf: %.pdf: %.tex latex/references.bib $(THEME)
-	$(LATEX) $(FLAGS) $*.tex
-	bibtex $*
-	$(LATEX) $(FLAGS) $*.tex
-	$(LATEX) $(FLAGS) $*.tex
+$(PDFS): $(PDF_DIR)/%.pdf: latex/%.tex latex/references.bib $(THEME)
+	mkdir -p $(PDF_DIR) $(BUILD_DIR)
+	$(LATEX) $(FLAGS) -output-directory=$(BUILD_DIR) latex/$*.tex
+	cd $(BUILD_DIR) && BIBINPUTS=../../: bibtex $*
+	$(LATEX) $(FLAGS) -output-directory=$(BUILD_DIR) latex/$*.tex
+	$(LATEX) $(FLAGS) -output-directory=$(BUILD_DIR) latex/$*.tex
+	cp $(BUILD_DIR)/$*.pdf $@
 
 png: pdf
-	mkdir -p preview
-	gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -r180 -sOutputFile=preview/gvc-%02d.png main.pdf
-	gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -r180 -sOutputFile=preview/gbu-%02d.png main-gbu.pdf
+	mkdir -p .build/preview
+	gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -r180 -sOutputFile=.build/preview/gvc-%02d.png $(PDF_DIR)/main.pdf
+	gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -r180 -sOutputFile=.build/preview/gbu-%02d.png $(PDF_DIR)/main-gbu.pdf
 
 clean:
-	@for stem in main main-gbu main-4x3 main-gbu-4x3; do \
-	  rm -f "$$stem-blx.bib" "$$stem.aux" "$$stem.bbl" "$$stem.bcf" "$$stem.blg" "$$stem.log" "$$stem.nav" "$$stem.out" "$$stem.run.xml" "$$stem.snm" "$$stem.toc" "$$stem.vrb"; \
-	done
+	rm -rf $(BUILD_DIR) .build/preview

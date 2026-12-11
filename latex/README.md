@@ -1,6 +1,6 @@
 # LaTeX / Beamer
 
-四个根目录入口共享 `latex/example.tex` 的示例内容：
+本目录的四个入口共享 `example.tex` 的示例内容：
 
 | 入口 | 品牌 | 比例 |
 | --- | --- | --- |
@@ -9,9 +9,9 @@
 | `main-4x3.tex` | GBU / GVC Lab | 4:3 |
 | `main-gbu-4x3.tex` | GBU | 4:3 |
 
-Overleaf：上传整个仓库，编译器设为 **XeLaTeX**，选择对应入口为主文件。本地在根目录运行 `make latex`；也可使用 `make gvc`、`make gbu` 或 `make fourthree`。
+Overleaf：上传整个仓库，编译器设为 **XeLaTeX**，选择 `latex/main*.tex` 中的对应入口为主文件。本地以仓库根目录为工作目录运行 `make latex`；也可使用 `make gvc`、`make gbu` 或 `make fourthree`。
 
-修改 `latex/example.tex` 的报告信息和示例内容。主题由标准 Beamer 模块组成：`beamerthemeGBU.sty` 加上 color / font / inner / outer 四个模块。公共 Logo 位于根目录 `assets/`。
+修改 `latex/example.tex` 的报告信息和示例内容。主题由标准 Beamer 模块组成：`beamerthemeGBU.sty` 加上 color / font / inner / outer 四个模块。公共 Logo 位于根目录 `assets/`。PDF 输出到 `docs/pdf/`，编译中间文件位于 `.build/latex/`。
 
 ## 主题选项
 
