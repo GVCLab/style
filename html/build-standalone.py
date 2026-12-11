@@ -1,0 +1,20 @@
+"""Run python3 build-standalone.py after editing index.html / theme.css / theme.js."""
+from pathlib import Path
+import base64
+p = Path(__file__).resolve().parent
+html = (p / 'index.html').read_text()
+css = (p / 'theme.css').read_text()
+js = (p / 'theme.js').read_text()
+for f in (p / 'assets').iterdir():
+    mime = {'.png': 'image/png', '.ttf': 'font/ttf'}.get(f.suffix)
+    if not mime:
+        continue
+    data = 'data:' + mime + ';base64,' + base64.b64encode(f.read_bytes()).decode()
+    css = css.replace('assets/' + f.name, data)
+    js = js.replace('assets/' + f.name, data)
+license_file = p / 'assets/PT_Free_Font_License_eng_1.3.txt'
+if license_file.exists():
+    html = html.replace('</head>', '<!-- PT Sans font license\n' + license_file.read_text(encoding='cp1252').replace('--', '—') + '\n--></head>')
+html = html.replace('<link rel="stylesheet" href="theme.css">', '<style>' + css + '</style>')
+html = html.replace('<script src="theme.js"></script>', '<script>' + js + '</script>')
+(p / 'standalone.html').write_text(html)
